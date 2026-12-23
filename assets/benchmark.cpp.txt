@@ -1,0 +1,43 @@
+// Build from the FastWire checkout with Apple Clang:
+// clang++ -std=c++20 -O3 -I include -x c++ benchmark.cpp.txt -o benchmark
+#include "fastwire/fastwire.hpp"
+#include <array>
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+
+template<class Operation>
+double median_ns(Operation operation) {
+    std::array<double,5> samples{};
+    constexpr int iterations = 200000;
+    for (auto& sample : samples) {
+        auto start = std::chrono::steady_clock::now();
+        for (int i=0; i<iterations; ++i) {
+            if (operation() != fastwire::status::ok) std::abort();
+            asm volatile("" ::: "memory");
+        }
+        auto elapsed = std::chrono::steady_clock::now() - start;
+        sample = std::chrono::duration<double, std::nano>(elapsed).count()/iterations;
+    }
+    std::sort(samples.begin(), samples.end());
+    return samples[2];
+}
+int main() {
+    std::array<std::byte,256> payload{};
+    std::array<std::byte,284> wire{};
+    fastwire::frame_view frame{};
+    std::size_t written{}, consumed{};
+    for (auto size : {16,64,256}) {
+        auto encode = [&] {
+            return fastwire::encode_frame(wire, {.flags=fastwire::flag_crc32c},
+                                          std::span{payload}.first(size),written);
+        };
+        auto decode = [&] {
+            return fastwire::decode_frame(std::span{wire}.first(written),frame,consumed);
+        };
+        double enc = median_ns(encode);
+        double dec = median_ns(decode);
+        std::printf("%d bytes: encode %.1f ns, decode %.1f ns\n",size,enc,dec);
+    }
+}

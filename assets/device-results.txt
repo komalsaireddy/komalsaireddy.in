@@ -1,0 +1,9 @@
+Kotha Komal Sai Reddy — Résumé excerpt
+Projects / Device Tracking Platform
+FastAPI, PostgreSQL, React, Pytest, Locust
+
+Built REST APIs for device management, authentication, rotating refresh sessions, access control, read-only sharing and audit logs, with PostgreSQL via Docker Compose.
+
+Developed unit, integration and authorization tests with Pytest and HTTPX, Locust load-test scenarios and GitHub Actions CI; achieved 91% backend coverage across 26 tests.
+
+Fixed a database timestamp initialization defect found in lifecycle testing and added a regression test.

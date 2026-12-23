@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#070908">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kotha Komal Sai Reddy — Systems & AI Engineering</title>
+<meta name="description" content="Explore Komal Sai Reddy’s work on binary protocols, Verilog tooling, device tracking and memory-aware LLM inference.">
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+</head>
+<body id="home">
+<header>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="assets/Komal-Sai-Reddy-Resume.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a></nav>
+<div class="links"><a href="https://github.com/komalsaireddy">GitHub ↗</a><a href="https://www.linkedin.com/in/komalsaireddykotha">LinkedIn ↗</a>
+<a class="contact" href="#contact">Get in touch <span>↗</span></a></div>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<p class="kicker">Systems &amp; AI engineering</p>
+<h1>Komal Sai<br>Reddy<span>.</span></h1>
+<p class="summary">I build low-latency network protocols in C++ and tools for testing and running AI systems in Python.</p>
+<div class="intro-actions">
+<a class="cta" href="#projects">View projects <span>↓</span></a>
+<a class="resume" href="assets/Komal-Sai-Reddy-Resume.pdf" download>Download résumé <span>↓</span></a>
+</div>
+</div>
+<canvas id="knot" aria-hidden="true"></canvas>
+<div class="base"><span>Hyderabad, India &nbsp; · &nbsp; B.Tech CSE ’28</span><button id="pause" aria-label="Pause animation"><i></i></button></div>
+</section>
+<section id="projects" aria-label="Selected projects">
+
+<div class="directory">
+<h2>Selected projects</h2>
+<div class="index-links">
+<a href="#fastwire"><strong>FastWire</strong><span>C++20 · Networking</span></a>
+<a href="#eda"><strong>EDA Agent Toolkit</strong><span>Python · Verilog</span></a>
+<a href="#tracking"><strong>Device Tracking</strong><span>FastAPI · PostgreSQL</span></a>
+<a href="#memflow"><strong>MemFlow AI</strong><span>PyTorch · Inference</span></a>
+</div>
+</div>
+<div class="chapters">
+<article id="fastwire">
+<div class="copy">
+<p class="kicker">01 / 04 &nbsp; Network protocols</p>
+<h2>FastWire</h2>
+<p>A TCP read can end halfway through a message. I built a C++20 decoder that reassembles frames in caller-owned buffers, checks each payload and delivers a view of the data without a heap allocation.</p>
+<div class="metrics"><div>86.1 ns<small>64 B encode</small></div><div>64.5 ns<small>64 B decode</small></div></div>
+<div class="actions"><button>Test details <span>+</span></button><a href="https://github.com/komalsaireddy/High-Throughput-Network-Protocol-Serializer-C-C-">View GitHub ↗</a></div>
+<template><h3>Frame integrity</h3><p>The C++ test executable passed locally. It checked a round trip through the encoder and decoder, detected a corrupted payload and reconstructed a frame from two reads.</p><h3>Latency benchmark</h3><p>I compiled the linked harness with Apple Clang 21 at -O3 on macOS arm64. Each bar shows the median of five runs of 200,000 calls on zero-filled payloads, with CRC-32C enabled. The measurement covers in-memory codec calls only.</p></template>
+</div>
+<div class="evidence"><div class="demo"><div class="demohead">TCP receive buffer <output>10 / 92 B</output></div>
+<div class="packet"><b>Header</b><b>Payload</b><b></b></div>
+<div class="legend">24 B header · 64 B payload · 4 B CRC</div>
+<div class="control"><button>Receive 82 B</button><output>Waiting for header</output></div></div><figure><figcaption>Median time per message</figcaption><div class="unit"><i></i> Encode &nbsp; <i></i> Decode &nbsp; · &nbsp; ns</div><div class="row"><span>16 B</span><div><div class="bar"><div><i style="--width:3.080%"></i></div><strong>15.4</strong></div><div class="bar"><div><i style="--width:3.840%"></i></div><strong>19.2</strong></div></div></div><div class="row"><span>64 B</span><div><div class="bar"><div><i style="--width:17.220%"></i></div><strong>86.1</strong></div><div class="bar"><div><i style="--width:12.900%"></i></div><strong>64.5</strong></div></div></div><div class="row"><span>256 B</span><div><div class="bar"><div><i style="--width:90.920%"></i></div><strong>454.6</strong></div><div class="bar"><div><i style="--width:95.280%"></i></div><strong>476.4</strong></div></div></div><p>Local C++ benchmark with CRC-32C. Lower is faster.</p></figure><div class="refs"><a href="https://github.com/komalsaireddy/High-Throughput-Network-Protocol-Serializer-C-C-/blob/d8c0b3055c6a86cfe447bb61b152b782f5c1126f/include/fastwire/fastwire.hpp#L184-L225" target="_blank" rel="noopener">Codec ↗</a><a href="https://github.com/komalsaireddy/High-Throughput-Network-Protocol-Serializer-C-C-/blob/d8c0b3055c6a86cfe447bb61b152b782f5c1126f/tests/fastwire_tests.cpp" target="_blank" rel="noopener">Frame tests ↗</a><a href="assets/benchmark.cpp.txt" target="_blank" rel="noopener">Benchmark code ↗</a></div></div>
+</article>
+<article id="eda">
+<div class="copy">
+<p class="kicker">02 / 04 &nbsp; Developer tools</p>
+<h2>EDA Agent <br>Toolkit</h2>
+<p>Phi-3 cleared every lint warning in 12 examples, but eight repairs changed the design’s structure or assignments. I added a guard to reject those edits and made nested case checks run in linear time.</p>
+<div class="metrics"><div>125<small>Tests passed</small></div><div>38<small>Failures fixed</small></div></div>
+<div class="actions"><button>Test details <span>+</span></button><a href="https://github.com/ABHICODZ/eda-agent-toolkit">View GitHub ↗</a></div>
+<template><h3>Repair quality</h3><p>In a 12-case evaluation, a local model preserved the original structure and assignments in only four cases. I added a regression guard to catch changes that could silently alter the design.</p><h3>Stress testing</h3><p>The checker handled 20,000 nested case tokens. Adversarial tests exposed 38 failures that were fixed. All 125 Python tests passed in a local run.</p></template>
+</div>
+<div class="evidence"><div class="demo"><div class="demohead">Clocked Verilog block</div>
+<pre>always @(posedge clk)
+  <mark>count = count + 4'd1;</mark></pre>
+<div class="control"><button>Apply fix</button><output>Blocking assignment</output></div></div><figure><figcaption>Repairs accepted by the guard</figcaption><div class="unit">12 synthetic cases</div><div class="row"><span>Rules</span><div><div class="bar"><div><i style="--width:75.000%"></i></div><strong>9</strong></div></div></div><div class="row"><span>Phi-3</span><div><div class="bar"><div><i style="--width:33.333%"></i></div><strong>4</strong></div></div></div><div class="row"><span>Hybrid</span><div><div class="bar"><div><i style="--width:75.000%"></i></div><strong>9</strong></div></div></div><p>Repository benchmark · One run with up to three repair rounds.</p></figure><div class="refs"><a href="https://github.com/ABHICODZ/eda-agent-toolkit/blob/2b8cbedc1a51acdd5854d6cebc9b0874907d0b83/README.md#L24-L39" target="_blank" rel="noopener">Benchmark results ↗</a><a href="https://github.com/ABHICODZ/eda-agent-toolkit/blob/2b8cbedc1a51acdd5854d6cebc9b0874907d0b83/examples/bad_counter.v#L10-L16" target="_blank" rel="noopener">Example RTL ↗</a><a href="https://github.com/ABHICODZ/eda-agent-toolkit/blob/2b8cbedc1a51acdd5854d6cebc9b0874907d0b83/rtllint/guard.py#L56" target="_blank" rel="noopener">Repair guard ↗</a><a href="https://github.com/ABHICODZ/eda-agent-toolkit/blob/2b8cbedc1a51acdd5854d6cebc9b0874907d0b83/tests/test_rtllint.py" target="_blank" rel="noopener">Tests ↗</a></div></div>
+</article>
+<article id="tracking">
+<div class="copy">
+<p class="kicker">03 / 04 &nbsp; Backend systems</p>
+<h2>Device Tracking <br>Platform</h2>
+<p>I built read-only device sharing with FastAPI and PostgreSQL. While testing the device lifecycle, I caught a timestamp initialization bug, fixed it and added a regression test.</p>
+<div class="metrics"><div>91%<small>Backend coverage</small></div><div>26<small>Tests</small></div></div>
+<div class="actions"><button>Test details <span>+</span></button></div>
+<template><h3>Access and lifecycle checks</h3><p>Pytest and HTTPX covered individual functions, API integration and authorization. Lifecycle testing uncovered a database timestamp initialization bug. I fixed it and added a regression test.</p><h3>Recorded coverage</h3><p>The 26 tests covered 91% of the backend. I also built Locust load scenarios and a GitHub Actions workflow.</p></template>
+</div>
+<div class="evidence"><div class="demo"><div class="demohead">Read-only sharing <small>Illustration</small></div>
+<div class="route"><b>Viewer</b><span>→</span><b>Access check</b><span>→</span><b>Device</b></div>
+<div class="control"><button>Try edit</button><output>Read allowed</output></div></div><figure><figcaption>Backend test coverage</figcaption><div class="unit">26 tests</div><div class="row"><span>Covered</span><div><div class="bar"><div><i style="--width:91.000%"></i></div><strong>91%</strong></div></div></div><div class="row"><span>Uncovered</span><div><div class="bar"><div><i style="--width:9.000%"></i></div><strong>9%</strong></div></div></div><p>Coverage reported in my résumé for the backend test suite.</p></figure><div class="refs"><a href="assets/device-results.txt" target="_blank" rel="noopener">Résumé excerpt ↗</a></div></div>
+</article>
+<article id="memflow">
+<div class="copy">
+<p class="kicker">04 / 04 &nbsp; AI infrastructure</p>
+<h2>MemFlow AI</h2>
+<p>Masking tokens can leave the full cache in memory. I built a router that checks the peak memory budget before admitting an LLM request, including concurrent requests and expected output.</p>
+<div class="metrics"><div>27<small>Unit tests passed</small></div><div>8<small>API tests passed</small></div></div>
+<div class="actions"><button>Test details <span>+</span></button><a href="https://github.com/komalsaireddy/memflow">View GitHub ↗</a></div>
+<template><h3>Memory budgets</h3><p>The local Pytest run passed 35 tests and two subtests. Checks include cache dimensions, peak memory during prefill, concurrent requests and rejection when a request exceeds its budget.</p><h3>Cache accounting</h3><p>KVPress can mask tokens while keeping the underlying tensors allocated. The router checks physical memory usage before counting any savings.</p></template>
+</div>
+<div class="evidence"><div class="demo"><div class="demohead">KV cache estimate <output>25 MiB</output></div>
+<label for="tokens">100 tokens × 2 requests</label>
+<input type="range" id="tokens" min="100" max="1000" step="100" value="100">
+<div class="legend">32 layers · 8 KV heads · 128 dimensions · 2 bytes per value</div></div><figure><figcaption>Passing tests by suite</figcaption><div class="unit">35 total</div><div class="row"><span>Unit</span><div><div class="bar"><div><i style="--width:77.143%"></i></div><strong>27</strong></div></div></div><div class="row"><span>API</span><div><div class="bar"><div><i style="--width:22.857%"></i></div><strong>8</strong></div></div></div><p>Local Pytest run · Two additional subtests passed.</p></figure><div class="refs"><a href="https://github.com/komalsaireddy/memflow/blob/49e50a7887c0cffbb41103116d71d966dbaa78ed/src/memflow/cache.py#L35-L39" target="_blank" rel="noopener">Cache formula ↗</a><a href="https://github.com/komalsaireddy/memflow/blob/49e50a7887c0cffbb41103116d71d966dbaa78ed/tests/unit/test_core.py#L100" target="_blank" rel="noopener">Unit tests ↗</a><a href="https://github.com/komalsaireddy/memflow/blob/49e50a7887c0cffbb41103116d71d966dbaa78ed/tests/integration/test_api.py" target="_blank" rel="noopener">API tests ↗</a></div></div>
+</article>
+</div>
+</section>
+<section id="about">
+<p class="kicker">About me</p>
+<h2>Kotha Komal Sai Reddy</h2>
+<p>I’m a computer science and engineering student at Geethanjali College of Engineering and Technology in Hyderabad, graduating in 2028. My work focuses on network protocols, backend systems and AI inference.</p>
+<p>As tech lead of the Robotics Club, I mentor students on embedded systems and robotics projects. I also serve as secretary of our IEEE Robotics and Automation Society student chapter.</p>
+<a class="resume" href="assets/Komal-Sai-Reddy-Resume.pdf" target="_blank" rel="noopener">View résumé <span>↗</span></a>
+</section>
+</main>
+<footer id="contact"><p class="kicker">Contact</p><h2>Get in touch</h2>
+<a href="mailto:kothakomalsaireddy@gmail.com">kothakomalsaireddy@gmail.com ↗</a>
+<div><a href="https://www.linkedin.com/in/komalsaireddykotha">LinkedIn ↗</a><a href="https://github.com/komalsaireddy">GitHub ↗</a><a href="#home">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="result-title"><form method="dialog"><button aria-label="Close test results">×</button></form><p class="kicker">Test results</p><h2 id="result-title"></h2><div></div></dialog>
+</body></html>
